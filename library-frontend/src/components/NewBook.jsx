@@ -41,7 +41,10 @@ const NewBook = (props) => {
     setPublished('')
     setAuthor('')
     setGenres([])
-    setGenre('')
+      setGenre('')
+      if (props.setPage) {
+          props.setPage('books')
+      }
   }
 
   const addGenre = () => {
@@ -82,6 +85,7 @@ const NewBook = (props) => {
         </div>
               <div>
                   <label>
+                      genre
           <input
             value={genre}
             onChange={({ target }) => setGenre(target.value)}

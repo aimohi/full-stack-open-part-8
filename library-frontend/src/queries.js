@@ -12,8 +12,8 @@ export const ALL_AUTHORS = gql`
     `;
 
 export const ALL_BOOKS = gql`
-    query {
-        allBooks {
+    query allBooks($genre: String){
+        allBooks(genre: $genre) {
         title
         author {
             name
@@ -21,10 +21,21 @@ export const ALL_BOOKS = gql`
             id
         }
         published
+        genres
         id
         }
     }
     `;
+
+export const ME = gql`
+    query {
+        me {
+            username
+            favoriteGenre
+            id
+            }
+            }
+            `;
 
 export const ADD_BOOK = gql`
     mutation addBook($title: String!, $author: String!, $published: Int!, $genres: [String!]!) {
@@ -57,6 +68,17 @@ export const EDIT_AUTHOR = gql`
                 born
                 bookCount
                 id
+                }
+                }
+                `;
+
+export const LOGIN = gql`
+    mutation login($username: String!, $password: String!) {
+        login(
+            username: $username,
+            password: $password
+            ) {
+                value
                 }
                 }
                 `;
